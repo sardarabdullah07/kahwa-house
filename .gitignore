@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+# created by the server at runtime from seed-products.json
+server/data/products.json
+server/data/orders.json
+server/data/outbox.json
