@@ -1,3 +1,4 @@
+import { asset } from '../api.js';
 import { useState } from 'react';
 
 // Product photo. Falls back to a neutral monogram tile when a product has no
@@ -16,7 +17,7 @@ export default function ProductArt({ product, className = '', eager = false }) {
   return (
     <img
       className={`art ${className}`}
-      src={image}
+      src={asset(image)}
       alt={name}
       width="900"
       height="900"

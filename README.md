@@ -8,6 +8,10 @@ Kahwa House is a responsive online store for Pakistani teas, spices and teaware.
 chatbot answers customer questions about the products. Every order triggers an **automated
 confirmation message** and a **notification** in the admin dashboard.
 
+**Live demo:** https://sardarabdullah07.github.io/kahwa-house/
+
+The live demo is a static build (`npm run build:pages`) hosted on GitHub Pages. With no server there, the API runs inside the browser (`client/src/demo/mockApi.js`): data is kept in the visitor's own browser, and the chatbot uses the offline assistant instead of Gemini. Admin password: `admin123`. Run the project locally (below) for the full Express server and Gemini chatbot.
+
 ## Screenshots
 
 | Light mode | Dark mode |

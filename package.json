@@ -9,6 +9,7 @@
     "server": "node server/index.js",
     "client": "vite",
     "build": "vite build",
+    "build:pages": "vite build --mode pages && node -e \"require('fs').copyFileSync('dist-pages/index.html','dist-pages/404.html')\"",
     "start": "node server/index.js"
   },
   "dependencies": {

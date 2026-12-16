@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-pages/
 .env
 # created by the server at runtime from seed-products.json
 server/data/products.json

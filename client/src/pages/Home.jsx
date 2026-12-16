@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useProducts } from '../context/ProductsContext.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { ArrowIcon, CashIcon, ReturnIcon, ShieldIcon, TruckIcon } from '../components/Icons.jsx';
-import { CATEGORIES, rs } from '../api.js';
+import { CATEGORIES, asset, rs } from '../api.js';
 
 const BREW = [
   ['Boil', 'Bring 4 cups of water to a boil with 2 crushed cardamom pods and a small cinnamon stick.'],
@@ -26,7 +26,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <img className="hero__img" src="/images/hero.webp" alt="" width="2000" height="1100" fetchpriority="high" />
+        <img className="hero__img" src={asset('/images/hero.webp')} alt="" width="2000" height="1100" fetchpriority="high" />
         <div className="wrap hero__inner">
           <h1>Tea from the valleys, packed by hand in Islamabad</h1>
           <p>Kashmiri kahwa, pink-tea leaves, strong doodh patti and whole spices, delivered across Pakistan.</p>
@@ -62,7 +62,7 @@ export default function Home() {
             return (
               <li key={c}>
                 <Link to={`/shop?category=${encodeURIComponent(c)}`} className="cat">
-                  {cover?.image && <img src={cover.image} alt="" loading="lazy" width="900" height="900" />}
+                  {cover?.image && <img src={asset(cover.image)} alt="" loading="lazy" width="900" height="900" />}
                   <span className="cat__label">
                     <strong>{c}</strong>
                     <small>{list.length} {list.length === 1 ? 'product' : 'products'}</small>
@@ -86,7 +86,7 @@ export default function Home() {
 
       <section className="feature">
         <div className="wrap feature__grid">
-          <img className="feature__img" src="/images/brew.webp" alt="Green tea being poured from a teapot into a cup" loading="lazy" width="1400" height="1050" />
+          <img className="feature__img" src={asset('/images/brew.webp')} alt="Green tea being poured from a teapot into a cup" loading="lazy" width="1400" height="1050" />
           <div className="feature__copy">
             <h2>How to brew Kashmiri Kahwa</h2>
             <p>Four cups in about ten minutes. Everything you need is in our kahwa, saffron, cardamom and cinnamon.</p>
