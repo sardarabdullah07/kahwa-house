@@ -92,8 +92,24 @@ export function localAnswer({ messages, products }) {
   const within = budget ? ` under ${rs(budget)}` : '';
   if (budget && !inStock.length) return `We have nothing under ${rs(budget)} right now. Our lowest price is ${rs(Math.min(...products.map((p) => p.price)))}.`;
 
-  if (has(q, 'hello', 'hi ', 'salam', 'assalam') || q.trim() === 'hi')
-    return 'Wa alaikum assalam! I can help you find a tea, compare prices or suggest something for a gift. What are you in the mood for?';
+  // ---- small talk ----
+  const word = (re) => re.test(q);
+  if (word(/\b(assalam|salam|aoa|asalam)/))
+    return 'Wa alaikum assalam! I am Chai Wala, the Kahwa House assistant. Ask me for a tea suggestion, a price, a gift idea or how to brew something.';
+  if (word(/\b(hi+|hello|hey|hiya|good (morning|afternoon|evening))\b/))
+    return 'Hi there! I am Chai Wala, the Kahwa House assistant. I can suggest a tea, tell you prices, help with a gift or explain how to brew kahwa or pink tea. What would you like?';
+  if (word(/how are you|how r u|kaise ho|kya haal/))
+    return 'I am doing well, thank you, and ready for a cup of kahwa! How can I help you today?';
+  if (word(/\b(who|what) are you\b|your name|are you (a )?(bot|human|ai)/))
+    return 'I am Chai Wala, the shopping assistant of Kahwa House, an online tea, spice and teaware store in Islamabad. I know every product in our shop and can help you choose.';
+  if (word(/\b(thanks|thank you|thx|shukriya|jazakallah)\b/))
+    return 'You are welcome! Enjoy your chai. Ask me anytime if you need anything else.';
+  if (word(/\b(bye|goodbye|khuda hafiz|allah hafiz|see you)\b/))
+    return 'Khuda hafiz! Thank you for visiting Kahwa House.';
+  if (/^(ok|okay|k|yes|no|hmm+|nice|great|cool|good)[.!]*$/.test(q.trim()))
+    return 'Alright! If you like, I can suggest a tea for you, for example something caffeine free for the evening or a strong doodh patti for the morning.';
+  if (word(/\b(where are you|location|located|address|contact|phone|email|timing|open|hours)\b/))
+    return 'Kahwa House is an online store based in Islamabad. You can order any time, 24/7, and we deliver across Pakistan.';
   if (has(q, 'shipping', 'delivery', 'deliver'))
     return 'Delivery takes 1–2 days in Islamabad and Rawalpindi and 3–5 days elsewhere in Pakistan. Shipping is Rs. 250, and free on orders of Rs. 3,000 or more.';
   if (has(q, 'payment', 'pay ', 'cash', 'card'))
@@ -118,11 +134,44 @@ export function localAnswer({ messages, products }) {
     const list = [...inStock].sort((a, b) => b.sold - a.sold).slice(0, 3);
     return `Our customers' favourites${within} are ${list.map(tag).join(', ')}.`;
   }
+  // ---- tea knowledge ----
+  if (word(/how (do|to|can) (i |you |we )?(make|brew|prepare)|recipe|brew/)) {
+    if (word(/pink|noon|kashmiri chai/))
+      return 'Pink tea (noon chai): boil 2 teaspoons of Noon Chai Pink Tea Leaves [[p02]] with a pinch of baking soda in 2 cups of water for about 20 minutes, then add cold water and whisk until it turns deep red. Add milk, a pinch of salt or sugar, and it turns pink. Top with crushed pistachios.';
+    if (word(/masala|chai/) && !word(/kahwa/))
+      return 'Masala chai: boil 1 cup water with 2 crushed Green Cardamom Pods [[p12]] and a small piece of Ceylon Cinnamon [[p13]], add 2 teaspoons of Masala Chai Blend [[p06]], then 1 cup milk and sugar. Simmer 3 to 4 minutes and strain.';
+    if (word(/green|jasmine/))
+      return 'Green tea: use water that is hot but not boiling (about 80°C). Steep 1 teaspoon per cup for 2 to 3 minutes; longer makes it bitter. Try Swat Valley Green [[p03]] or Jasmine Pearl Green [[p04]].';
+    if (word(/black|doodh|earl|darjeeling/))
+      return 'Black tea: use boiling water and steep 1 teaspoon per cup for 3 to 5 minutes. For doodh patti, boil the leaves straight in milk and water. Peshawari Doodh Patti Blend [[p05]] is made for that.';
+    return 'Kashmiri Kahwa: boil 4 cups of water with 2 crushed cardamom pods and a small cinnamon stick, add 2 teaspoons of Kashmiri Kahwa [[p01]] and a few saffron threads, steep 3 minutes, then add honey and crushed almonds.';
+  }
+  if (word(/what is (kahwa|qahwa)|about kahwa/))
+    return 'Kahwa is a light green tea from Kashmir and northern Pakistan, brewed with saffron, cardamom and cinnamon and served with almonds. It is warming and gentle, perfect after dinner. Try our Kashmiri Kahwa [[p01]].';
+  if (word(/what is (pink tea|noon chai)/))
+    return 'Pink tea, or noon chai, is a Kashmiri tea made from special green tea leaves cooked with a pinch of baking soda, then milk, which turns it pink. It is traditionally a little salty. Our Noon Chai Pink Tea Leaves [[p02]] are made for it.';
+  if (word(/benefit|healthy|health|good for/))
+    return 'Green tea and kahwa are full of antioxidants, herbal teas like Chamomile Night [[p10]] and Mint & Lemongrass [[p09]] are caffeine free and calming, and spices like cardamom and cinnamon help digestion. For any health condition, please ask your doctor.';
+  if (word(/caffeine/)) {
+    const free = inStock.filter((p) => p.caffeine === 'None' && p.category === 'Kahwa & Herbal');
+    return `Caffeine free: ${free.map(tag).join(', ')}. Kashmiri Kahwa is low in caffeine, and our black teas are the strongest.`;
+  }
+  if (word(/strong|morning|energy|wake/)) {
+    const list = inStock.filter((p) => p.caffeine === 'High').slice(0, 3);
+    return `For a strong morning cup try ${list.map(tag).join(', ')}.`;
+  }
+  const CATS = [['teaware', 'Teaware'], ['spice', 'Spices'], ['green tea', 'Green Tea'], ['black tea', 'Black Tea'], ['herbal', 'Kahwa & Herbal']];
+  const cat = CATS.find(([k]) => q.includes(k));
+  if (cat) {
+    const list = inStock.filter((p) => p.category === cat[1]);
+    return list.length ? `Our ${cat[1]}${within}: ${list.map(tag).join(', ')}.` : `Nothing in ${cat[1]}${within} is in stock right now.`;
+  }
+
   const matches = findProducts(q, products).slice(0, 3);
   if (matches.length) {
     if (has(q, 'price', 'cost', 'how much', 'rs'))
       return matches.map((p) => `${p.name} [[${p.id}]] costs ${rs(p.price)} for ${p.weight}${p.stock ? '' : ' (currently out of stock)'}.`).join(' ');
     return matches.map((p) => `${p.name} [[${p.id}]] (${rs(p.price)}): ${p.description}`).join('\n');
   }
-  return 'I can answer questions about our teas, spices and teaware, prices, delivery and payment. Add a GEMINI_API_KEY to the server .env file to let me answer general questions too.';
+  return 'Sorry, I did not quite get that. I am the Kahwa House assistant, so I am best with our teas, spices and teaware. Try asking "What is good for sleep?", "How do I make pink tea?" or "Suggest a gift under Rs. 3,000".';
 }

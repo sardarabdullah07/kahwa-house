@@ -247,7 +247,7 @@ function handle(db, method, path, q, body, token) {
   if (method === 'POST' && path === '/chat') {
     const messages = Array.isArray(body.messages) ? body.messages : [];
     if (!messages.length) fail(400, 'Send at least one message.');
-    return { reply: localAnswer({ messages, products: db.products, cart: body.cart }), source: 'Offline assistant (online demo)' };
+    return { reply: localAnswer({ messages, products: db.products, cart: body.cart }), source: 'Store assistant' };
   }
   if (method === 'GET' && path === '/health') return { ok: true, ai: 'offline' };
   return fail(404, 'Not found');
