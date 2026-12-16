@@ -27,7 +27,7 @@
   --surface: #fff;
   --row-hover: #FDFAF3;
   --info-soft: #E6EEF8;
-  --danger-ink: var(--danger-ink);
+  --danger-ink: #8E1B2C;
   --btn: var(--brand);
   --btn-hover: var(--brand-dark);
   --focus: var(--brand);
@@ -1073,3 +1073,44 @@ html[data-theme="dark"] .hero::after { background: linear-gradient(90deg, rgba(4
   html:not([data-theme="dark"]) .hero::after { background: linear-gradient(180deg, rgba(14, 40, 28, .35) 0%, rgba(14, 40, 28, .72) 100%); }
   html[data-theme="dark"] .hero::after { background: linear-gradient(180deg, rgba(4, 12, 8, .6) 0%, rgba(4, 12, 8, .9) 100%); }
 }
+
+/* ---------- Light mode: every big band is light too ----------
+   Before, the hero overlay, the "How to brew" band and the footer were dark green in both
+   modes, so half the home page looked unchanged when switching to light mode. */
+html:not([data-theme="dark"]) .hero { color: var(--ink); --lc: var(--ink); }
+html:not([data-theme="dark"]) .hero::after { background: linear-gradient(90deg, rgba(251, 247, 238, .96) 0%, rgba(251, 247, 238, .86) 38%, rgba(251, 247, 238, .25) 68%, rgba(251, 247, 238, 0) 100%); }
+html:not([data-theme="dark"]) .hero h1 { color: var(--brand); --lc: var(--brand); }
+html:not([data-theme="dark"]) .hero p { color: var(--body); --lc: var(--body); }
+html:not([data-theme="dark"]) .hero .btn--outline-light { color: var(--brand); --lc: var(--brand); border-color: var(--brand); }
+html:not([data-theme="dark"]) .hero .btn--outline-light:hover { background: var(--brand); color: #fff; --lc: #fff; }
+@media (max-width: 720px) {
+  html:not([data-theme="dark"]) .hero::after { background: linear-gradient(180deg, rgba(251, 247, 238, .7) 0%, rgba(251, 247, 238, .94) 60%); }
+}
+
+html:not([data-theme="dark"]) .feature { background: var(--brand-soft); }
+html:not([data-theme="dark"]) .feature__copy h2, html:not([data-theme="dark"]) .feature .steps strong { color: var(--brand); --lc: var(--brand); }
+html:not([data-theme="dark"]) .feature__copy > p, html:not([data-theme="dark"]) .feature .steps span { color: var(--body); --lc: var(--body); }
+html:not([data-theme="dark"]) .feature .steps li::before { border-color: var(--brand); color: var(--brand); --lc: var(--brand); }
+html:not([data-theme="dark"]) .feature .btn { background: var(--brand); border-color: var(--brand); color: #fff; --lc: #fff; }
+html:not([data-theme="dark"]) .feature .btn:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+
+html:not([data-theme="dark"]) .footer { background: var(--soft); color: var(--body); --lc: var(--body); border-top: 1px solid var(--line); }
+html:not([data-theme="dark"]) .footer h4, html:not([data-theme="dark"]) .logo--footer { color: var(--brand); --lc: var(--brand); }
+html:not([data-theme="dark"]) .footer a:hover { color: var(--brand); --lc: var(--brand); }
+html:not([data-theme="dark"]) .footer__small { border-top-color: var(--line-strong); color: var(--muted); --lc: var(--muted); }
+
+/* Admin sidebar: light panel by day, deep green by night. */
+html:not([data-theme="dark"]) .admin { background: linear-gradient(to right, var(--surface) 247px, var(--line) 247px 248px, var(--soft) 248px); }
+html:not([data-theme="dark"]) .admin__side { color: var(--body); --lc: var(--body); }
+html:not([data-theme="dark"]) .logo--light { color: var(--brand); --lc: var(--brand); }
+html:not([data-theme="dark"]) .admin__side nav a:hover { background: var(--soft); color: var(--ink); --lc: var(--ink); }
+html:not([data-theme="dark"]) .admin__side nav a.active { background: var(--brand); color: #fff; --lc: #fff; }
+html:not([data-theme="dark"]) .admin__side-foot a, html:not([data-theme="dark"]) .admin__side-foot .link { color: var(--muted); --lc: var(--muted); }
+html:not([data-theme="dark"]) .admin__side-foot a:hover, html:not([data-theme="dark"]) .admin__side-foot .link:hover { color: var(--brand); --lc: var(--brand); }
+@media (max-width: 1000px) {
+  html:not([data-theme="dark"]) .admin { background: var(--soft); }
+  html:not([data-theme="dark"]) .admin__side { background: var(--surface); border-bottom: 1px solid var(--line); }
+}
+
+/* Category labels: darker gold by day so they stay readable on ivory. */
+html:not([data-theme="dark"]) .card__cat { color: #85611F; --lc: #85611F; }
